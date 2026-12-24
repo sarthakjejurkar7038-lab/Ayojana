@@ -4,6 +4,33 @@ info:
   version: 1.0.0
   description: Event Booking and Management System API
 paths:
+  /api/accounts/forgot-password/:
+    post:
+      operationId: accounts_forgot_password_create
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ForgotPassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ForgotPassword'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForgotPassword'
+          description: ''
   /api/accounts/login/:
     post:
       operationId: accounts_login_create
@@ -98,6 +125,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Register'
+          description: ''
+  /api/accounts/reset-password/:
+    post:
+      operationId: accounts_reset_password_create
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResetPassword'
           description: ''
   /api/accounts/token/refresh/:
     post:
@@ -609,9 +663,32 @@ components:
         user:
           type: integer
           readOnly: true
+        user_name:
+          type: string
+          readOnly: true
+        user_email:
+          type: string
+          format: email
+          readOnly: true
         event:
           type: integer
         event_title:
+          type: string
+          readOnly: true
+        event_image:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+        event_date:
+          type: string
+          format: date
+          readOnly: true
+        event_time:
+          type: string
+          format: time
+          readOnly: true
+        venue:
           type: string
           readOnly: true
         quantity:
@@ -634,12 +711,18 @@ components:
       - booked_at
       - booking_id
       - event
+      - event_date
+      - event_image
+      - event_time
       - event_title
       - id
       - quantity
       - status
       - total_amount
       - user
+      - user_email
+      - user_name
+      - venue
     BookingCancelErrorResponse:
       type: object
       properties:
@@ -745,6 +828,14 @@ components:
       - created_at
       - id
       - name
+    ForgotPassword:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
     PatchedEvent:
       type: object
       properties:
@@ -841,6 +932,20 @@ components:
       - id
       - password
       - username
+    ResetPassword:
+      type: object
+      properties:
+        uid:
+          type: string
+        token:
+          type: string
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - password
+      - token
+      - uid
     RoleEnum:
       enum:
       - admin

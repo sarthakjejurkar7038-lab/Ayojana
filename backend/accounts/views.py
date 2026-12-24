@@ -1,7 +1,8 @@
 
 from django.conf import settings
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, password_validation
 from django.contrib.auth.tokens import default_token_generator
+from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
@@ -9,12 +10,28 @@ from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from rest_framework import generics, serializers, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from rest_framework.views import APIView
 
 from .serializers import RegisterSerializer, UserProfileSerializer
 
 
 User = get_user_model()
+
+
+class ForgotPasswordSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+
+class ResetPasswordSerializer(serializers.Serializer):
+    uid = serializers.CharField()
+    token = serializers.CharField()
+    password = serializers.CharField(write_only=True)
+
+    def validate_password(self, value):
+        try:
+            password_validation.validate_password(value)
+        except ValidationError as error:
+            raise serializers.ValidationError(list(error.messages))
+        return value
 
 
 class RegisterView(generics.CreateAPIView):
@@ -30,21 +47,17 @@ class UserProfileView(generics.RetrieveAPIView):
         return self.request.user
 
 
-class ForgotPasswordView(APIView):
+class ForgotPasswordView(generics.GenericAPIView):
+    serializer_class = ForgotPasswordSerializer
     permission_classes = [AllowAny]
 
     def post(self, request):
-        email = request.data.get("email", "").strip().lower()
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
 
-        if not email:
-            return Response(
-                {"message": "Please enter your email address."},
-                status=status.HTTP_400_BAD_REQUEST
-            )
-
+        email = serializer.validated_data["email"].strip().lower()
         users = User.objects.filter(email__iexact=email)
 
-        # Use a generic response to avoid revealing whether an email exists.
         if users.exists():
             for user in users:
                 if user.is_active:
@@ -76,25 +89,17 @@ class ForgotPasswordView(APIView):
         }, status=status.HTTP_200_OK)
 
 
-class ResetPasswordView(APIView):
+class ResetPasswordView(generics.GenericAPIView):
+    serializer_class = ResetPasswordSerializer
     permission_classes = [AllowAny]
 
     def post(self, request):
-        uid = request.data.get("uid")
-        token = request.data.get("token")
-        password = request.data.get("password")
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
 
-        if not uid or not token or not password:
-            return Response(
-                {"message": "All fields are required."},
-                status=status.HTTP_400_BAD_REQUEST
-            )
-
-        if len(password) < 8:
-            return Response(
-                {"message": "Password must contain at least 8 characters."},
-                status=status.HTTP_400_BAD_REQUEST
-            )
+        uid = serializer.validated_data["uid"]
+        token = serializer.validated_data["token"]
+        password = serializer.validated_data["password"]
 
         try:
             user_id = force_str(urlsafe_base64_decode(uid))
