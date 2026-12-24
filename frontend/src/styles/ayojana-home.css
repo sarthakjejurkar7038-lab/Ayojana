@@ -1,0 +1,507 @@
+
+/* ================================
+   AYOJANA HOMEPAGE
+================================ */
+
+.ayojana-home {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* HERO */
+
+.ayojana-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #17251e;
+}
+
+/* SLIDESHOW */
+
+.ayojana-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  width: 100%;
+}
+
+.ayojana-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.3s ease, transform 6s ease;
+}
+
+.ayojana-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* DARK OVERLAY */
+
+.ayojana-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 18, 16, 0.82) 0%,
+      rgba(9, 18, 16, 0.58) 43%,
+      rgba(9, 18, 16, 0.16) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(9, 18, 16, 0.45),
+      transparent 45%
+    );
+}
+
+/* HERO CONTENT */
+
+.ayojana-hero-content {
+  width: min(650px, 85%);
+  margin-left: 8%;
+  padding-top: 55px;
+  color: #ffffff;
+}
+
+.ayojana-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 25px;
+  color: #e0d9ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ayojana-hero-content h1 {
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+
+.ayojana-hero-content h1 span {
+  display: block;
+  max-width: 580px;
+  margin-top: 17px;
+  color: #ffffff;
+  font-size: clamp(21px, 2.5vw, 30px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+.ayojana-hero-content p {
+  max-width: 510px;
+  margin-top: 23px;
+  color: rgba(255,255,255,0.86);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* HERO BUTTONS */
+
+.ayojana-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 34px;
+}
+
+.ayojana-primary-btn,
+.ayojana-secondary-btn {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 23px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.ayojana-primary-btn {
+  color: #ffffff;
+  background: #6855e8;
+  border: 1px solid #6855e8;
+}
+
+.ayojana-primary-btn:hover {
+  background: #5140cb;
+  border-color: #5140cb;
+  transform: translateY(-3px);
+}
+
+.ayojana-secondary-btn {
+  color: #ffffff;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.55);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.ayojana-secondary-btn:hover {
+  background: rgba(255,255,255,0.23);
+  transform: translateY(-3px);
+}
+
+/* CATEGORY LINKS */
+
+.ayojana-signboards {
+  position: absolute;
+  right: 7%;
+  bottom: 16%;
+  width: 245px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ayojana-signboards a {
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  color: #ffffff;
+  background: rgba(17, 28, 24, 0.52);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 5px;
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.ayojana-signboards a span {
+  color: #c5baff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ayojana-signboards a svg {
+  margin-left: auto;
+}
+
+.ayojana-signboards a:hover {
+  background: #6855e8;
+  border-color: #6855e8;
+  transform: translateX(-5px);
+}
+
+/* SLIDER CONTROLS */
+
+.ayojana-slider-controls {
+  position: absolute;
+  left: 8%;
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ayojana-slider-controls > button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ayojana-slider-controls > button:hover {
+  background: #6855e8;
+}
+
+.ayojana-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ayojana-slider-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: rgba(255,255,255,0.5);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ayojana-slider-dots button.active {
+  width: 25px;
+  background: #ffffff;
+}
+
+/* HOW IT WORKS INTRO */
+
+.ayojana-intro-section {
+  width: 100%;
+  padding: 100px 20px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.ayojana-intro-section > span {
+  color: #6855e8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ayojana-intro-section h2 {
+  margin-top: 16px;
+  color: #17233d;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(28px, 4vw, 43px);
+  font-weight: 800;
+}
+
+.ayojana-intro-section p {
+  max-width: 650px;
+  margin: 17px auto 25px;
+  color: #737b8c;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ayojana-intro-section a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #5b4bdb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ayojana-intro-section a:hover {
+  color: #4636bd;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .ayojana-hero-content {
+    width: 75%;
+    margin-left: 6%;
+  }
+
+  .ayojana-signboards {
+    right: 5%;
+    width: 215px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .ayojana-home,
+  .ayojana-hero {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .ayojana-hero {
+    min-height: 900px;
+    min-height: 100svh;
+    align-items: flex-start;
+  }
+
+  .ayojana-slideshow,
+  .ayojana-overlay {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .ayojana-slide {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    transform: scale(1.03);
+  }
+
+  .ayojana-slide.active {
+    transform: scale(1);
+  }
+
+  .ayojana-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(9,18,16,0.82),
+      rgba(9,18,16,0.48)
+    );
+  }
+
+  .ayojana-hero-content {
+    width: 88%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-top: 145px;
+    min-width: 0;
+  }
+
+  .ayojana-eyebrow {
+    max-width: 100%;
+    font-size: 10px;
+    letter-spacing: 1px;
+    flex-wrap: wrap;
+  }
+
+  .ayojana-hero-content h1 {
+    font-size: clamp(36px, 10vw, 58px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .ayojana-hero-content h1 span {
+    max-width: 100%;
+    font-size: clamp(18px, 5vw, 23px);
+    letter-spacing: 0;
+  }
+
+  .ayojana-hero-content p {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .ayojana-hero-buttons {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .ayojana-primary-btn,
+  .ayojana-secondary-btn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .ayojana-signboards {
+    right: auto;
+    left: 6%;
+    bottom: 95px;
+    width: 88%;
+    max-width: 88%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .ayojana-signboards a {
+    min-width: 0;
+    min-height: 46px;
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .ayojana-signboards a svg {
+    flex-shrink: 0;
+  }
+
+  .ayojana-slider-controls {
+    left: 6%;
+    bottom: 22px;
+    max-width: 88%;
+    gap: 10px;
+  }
+
+  .ayojana-intro-section {
+    width: 100%;
+    padding: 65px 6%;
+  }
+
+  .ayojana-intro-section h2 {
+    font-size: clamp(25px, 7vw, 34px);
+    overflow-wrap: anywhere;
+  }
+
+  .ayojana-intro-section p {
+    font-size: 14px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .ayojana-hero-content {
+    width: 90%;
+    padding-top: 135px;
+  }
+
+  .ayojana-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .ayojana-hero-content h1 span {
+    font-size: 19px;
+  }
+
+  .ayojana-signboards {
+    left: 5%;
+    width: 90%;
+    max-width: 90%;
+    gap: 7px;
+  }
+
+  .ayojana-signboards a {
+    font-size: 10px;
+    padding: 0 6px;
+  }
+
+  .ayojana-slider-controls {
+    left: 5%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .ayojana-slide,
+  .ayojana-signboards a,
+  .ayojana-primary-btn,
+  .ayojana-secondary-btn {
+    transition: none;
+  }
+
+  .ayojana-slide {
+    transform: none;
+  }
+}

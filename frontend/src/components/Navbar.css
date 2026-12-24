@@ -1,0 +1,481 @@
+
+/* ================================
+   AYOJANA NAVBAR
+================================ */
+
+.site-header {
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+
+.home-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 18, 25, 0.55),
+    transparent
+  );
+}
+
+.inner-header {
+  position: relative;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(23, 35, 61, 0.07);
+}
+
+/* NAVBAR CONTAINER */
+
+.navbar {
+  width: 94%;
+  max-width: 1440px;
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* LOGO */
+
+.navbar > .brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 230px;
+  width: 230px;
+  max-width: 230px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: 65px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  flex: 1;
+}
+
+.nav-links > a {
+  position: relative;
+  color: #263149;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.home-header .nav-links > a {
+  color: #ffffff;
+}
+
+.nav-links > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: #6855e8;
+  transition: width 0.25s ease;
+}
+
+.nav-links > a:hover::after {
+  width: 100%;
+}
+
+.nav-links > a:hover {
+  color: #8c7bff;
+}
+
+/* DESKTOP ACTION BUTTONS */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.login-btn,
+.signup-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 23px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.login-btn {
+  color: #263149;
+  border: 1px solid #dfe2e9;
+  background: transparent;
+}
+
+.home-header .login-btn {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.login-btn:hover {
+  color: #6855e8;
+  border-color: #6855e8;
+  background: #f5f3ff;
+}
+
+.signup-btn {
+  color: #ffffff;
+  background: #5b4bdb;
+  border: 1px solid #5b4bdb;
+}
+
+.signup-btn:hover {
+  background: #4636bd;
+  border-color: #4636bd;
+  transform: translateY(-2px);
+}
+
+/* MOBILE ACTIONS - HIDDEN ON DESKTOP */
+
+.mobile-nav-actions {
+  display: none;
+}
+
+/* MOBILE MENU BUTTON */
+
+.mobile-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #263149;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.home-header .mobile-menu {
+  color: #ffffff;
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 1000px) {
+  .navbar {
+    width: 95%;
+    gap: 16px;
+  }
+
+  .navbar > .brand {
+    flex-basis: 190px;
+    width: 190px;
+    max-width: 190px;
+  }
+
+  .brand img {
+    height: 58px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links > a {
+    font-size: 13px;
+  }
+
+  .login-btn,
+  .signup-btn {
+    padding: 0 17px;
+    font-size: 13px;
+  }
+}
+
+/* ================================
+   MOBILE NAVIGATION
+================================ */
+
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 72px;
+    width: 92%;
+    justify-content: space-between;
+  }
+
+  .navbar > .brand {
+    flex-basis: 175px;
+    width: 175px;
+    max-width: 175px;
+  }
+
+  .brand img {
+    height: 52px;
+  }
+
+  .nav-actions {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 4%;
+    right: 4%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #e7e9f0;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(23, 35, 61, 0.14);
+  }
+
+  .nav-links.nav-open {
+    display: flex;
+  }
+
+  .nav-links > a {
+    padding: 13px 12px;
+    color: #263149;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .nav-links > a:hover {
+    color: #5b4bdb;
+    background: #f5f3ff;
+  }
+
+  .nav-links > a::after {
+    display: none;
+  }
+
+  .mobile-nav-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #e7e9f0;
+  }
+
+  .mobile-nav-actions a {
+    padding: 12px;
+    color: #263149;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 7px;
+  }
+
+  .mobile-nav-actions .mobile-get-started {
+    color: #ffffff;
+    background: #5b4bdb;
+  }
+
+  /* HOME PAGE MOBILE MENU */
+
+  .home-header .nav-links {
+    background: rgba(20, 29, 39, 0.97);
+    border-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+  }
+
+  .home-header .nav-links > a,
+  .home-header .mobile-nav-actions a {
+    color: #ffffff;
+  }
+
+  .home-header .mobile-nav-actions {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .home-header .nav-links > a:hover {
+    color: #c5baff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+  .navbar > .brand {
+    flex-basis: 145px;
+    width: 145px;
+    max-width: 145px;
+  }
+
+  .brand img {
+    height: 46px;
+  }
+
+  .navbar {
+    width: 94%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+.navbar a:focus-visible,
+.mobile-menu:focus-visible {
+  outline: 2px solid #8c7bff;
+  outline-offset: 4px;
+}
+
+
+
+/* =====================================
+   LOGIN DROPDOWN
+   Keeps the existing navbar design
+===================================== */
+
+.login-menu-wrapper {
+  position: relative;
+}
+
+.login-btn,
+.mobile-login-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.login-dropdown {
+  position: absolute;
+  z-index: 1100;
+  min-width: 175px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  border: 1px solid #eeeeee;
+}
+
+.desktop-login-dropdown {
+  top: calc(100% + 10px);
+  right: 0;
+}
+
+.login-dropdown a {
+  display: block;
+  padding: 11px 13px;
+  color: #17233d;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.login-dropdown a:hover {
+  background: #f3f0ff;
+  color: #6c4ce8;
+}
+
+.mobile-login-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 10px 0;
+  text-align: left;
+  font-size: inherit;
+}
+
+.mobile-login-dropdown {
+  position: static;
+  width: 100%;
+  margin: 5px 0 10px;
+  box-shadow: none;
+  border: 1px solid #eeeeee;
+}
+
+@media (min-width: 651px) {
+  .mobile-login-toggle,
+  .mobile-login-dropdown {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .desktop-login-dropdown {
+    display: none;
+  }
+}
+
+
+
+/* Logged-in profile button */
+.navbar-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Logout dropdown button */
+.navbar-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px 13px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #dc3545;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.navbar-logout-btn:hover {
+  background: #fff0f0;
+}
+
+/* Keep dropdown above other content */
+.login-menu-wrapper {
+  position: relative;
+  z-index: 1200;
+}
+
+.login-dropdown {
+  z-index: 1201;
+}

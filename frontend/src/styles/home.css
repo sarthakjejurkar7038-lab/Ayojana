@@ -1,0 +1,151 @@
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 570px;
+  padding: 90px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(112, 72, 232, 0.30), transparent 35%),
+    radial-gradient(ellipse at 10% 90%, rgba(112, 72, 232, 0.18), transparent 35%),
+    #17172C;
+  color: #ffffff;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 30px;
+  color: #C7B8FF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  display: block;
+  color: #A68CFF;
+}
+
+.hero-content > p {
+  max-width: 620px;
+  margin: 22px auto 35px;
+  color: #C6C5D5;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* SEARCH BAR */
+
+.hero-search {
+  max-width: 850px;
+  margin: auto;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.20);
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  color: #7048E8;
+  border-right: 1px solid #EEEEF3;
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: #25283A;
+  font-size: 14px;
+  background: transparent;
+}
+
+.search-field input::placeholder {
+  color: #999AAA;
+}
+
+.search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #7048E8;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.search-button:hover {
+  background: #5934CC;
+}
+
+.hero-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 27px;
+  color: #B9B7CC;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: 570px;
+    padding: 65px 5%;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero-content > p {
+    font-size: 14px;
+  }
+
+  .hero-search {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .search-field {
+    border-right: none;
+    border-bottom: 1px solid #EEEEF3;
+  }
+
+  .search-button {
+    width: 100%;
+  }
+}

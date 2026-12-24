@@ -1,0 +1,480 @@
+
+/* =====================================
+   EVENT DETAILS PAGE
+===================================== */
+
+.event-details-page {
+  min-height: 100vh;
+  background: var(--light-bg);
+  padding: 35px 24px 75px;
+}
+
+.event-details-wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   BACK NAVIGATION
+===================================== */
+
+.back-to-events {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  transition: color 0.2s ease;
+}
+
+.back-to-events:hover {
+  color: var(--primary);
+}
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.event-details-container {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* =====================================
+   EVENT IMAGE
+===================================== */
+
+.event-details-image {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.event-details-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 20, 40, 0.88),
+    rgba(12, 20, 40, 0.08) 70%
+  );
+  pointer-events: none;
+}
+
+.event-details-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Category badge */
+
+.event-details-category {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 2;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Image caption */
+
+.event-image-caption {
+  position: absolute;
+  left: 35px;
+  bottom: 30px;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.event-image-caption span {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.event-image-caption h2 {
+  color: var(--white);
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 800;
+}
+
+/* =====================================
+   EVENT CONTENT
+===================================== */
+
+.event-details-content {
+  padding: 38px 40px 35px;
+}
+
+.event-content-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.event-details-label {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 11px;
+}
+
+.event-content-heading h1 {
+  color: var(--navy);
+  font-size: clamp(27px, 3.5vw, 36px);
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+/* Event status */
+
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: var(--success-light);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Description */
+
+.event-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 17px;
+  max-width: 850px;
+}
+
+/* =====================================
+   INFORMATION GRID
+===================================== */
+
+.event-information-heading {
+  margin-top: 35px;
+  margin-bottom: 20px;
+}
+
+.event-information-heading h3 {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.event-information-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.event-information-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.event-info-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 17px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.event-info-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 9px;
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.event-info-item > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.event-info-item small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.event-info-item strong {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   BOOKING SECTION
+===================================== */
+
+.event-details-booking {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  padding: 23px 25px;
+  border: 1px solid #E6E1FF;
+  border-radius: 12px;
+  background: #F8F7FF;
+}
+
+.event-price-info small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.event-price-info h2 {
+  color: var(--primary);
+  font-size: 30px;
+  font-weight: 800;
+  margin: 3px 0;
+}
+
+.event-price-info > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.event-booking-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 190px;
+  padding: 14px 23px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.event-book-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.event-book-btn.disabled {
+  background: #9CA3AF;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+.event-booking-action > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* =====================================
+   BOTTOM NOTE
+===================================== */
+
+.event-details-footer-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.event-details-footer-note svg {
+  flex-shrink: 0;
+  color: var(--success);
+}
+
+/* =====================================
+   EVENT NOT FOUND
+===================================== */
+
+.event-not-found {
+  max-width: 520px;
+  margin: 80px auto;
+  padding: 45px 30px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: var(--shadow-sm);
+}
+
+.not-found-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.event-not-found h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.event-not-found p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 23px;
+}
+
+.back-events-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 850px) {
+  .event-information-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .event-details-image {
+    height: 330px;
+  }
+
+  .event-details-content {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .event-details-page {
+    padding: 25px 15px 55px;
+  }
+
+  .event-details-image {
+    height: 260px;
+  }
+
+  .event-image-caption {
+    left: 20px;
+    bottom: 22px;
+  }
+
+  .event-details-category {
+    top: 15px;
+    left: 15px;
+  }
+
+  .event-details-content {
+    padding: 25px 18px;
+  }
+
+  .event-content-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .event-content-heading h1 {
+    font-size: 27px;
+  }
+
+  .event-information-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .event-details-booking {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .event-booking-action {
+    align-items: stretch;
+  }
+
+  .event-book-btn {
+    width: 100%;
+  }
+
+  .event-booking-action > span {
+    justify-content: center;
+  }
+
+  .event-details-footer-note {
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-events,
+  .event-book-btn {
+    transition: none;
+  }
+}
