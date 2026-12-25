@@ -1,18 +1,23 @@
-
 # Ayojana – Event Booking & Management System
 
 ### Where Experiences Find Their Moment.
 
-Ayojana is a web-based Event Booking & Management System that makes event discovery, ticket booking, and event management simple and convenient. Users can explore events, book tickets, view booking history, and manage their bookings, while administrators can manage events and monitor bookings through a dedicated dashboard.
+Ayojana is a full-stack web-based Event Booking & Management System developed to simplify event discovery, ticket booking, and event administration.
+
+The platform allows users to explore available events, view event details, book tickets, track their bookings, and cancel eligible reservations. Administrators can manage events, categories, and bookings through a dedicated admin dashboard.
+
+Ayojana provides a responsive user interface, RESTful APIs, JWT-based authentication, and PostgreSQL database integration.
 
 ---
 
 ## Live Demo
 
-- **Frontend:** https://ayojana-frontend.onrender.com/
-- **Backend API:** https://ayojana-backend.onrender.com/
-- **API Documentation (Swagger):** https://ayojana-backend.onrender.com/api/docs/
-- **OpenAPI Schema:** https://ayojana-backend.onrender.com/api/schema/
+| Service | Link |
+|---|---|
+| Frontend Application | https://ayojana-frontend.onrender.com/ |
+| Backend API | https://ayojana-backend.onrender.com/ |
+| Swagger API Documentation | https://ayojana-backend.onrender.com/api/docs/ |
+| OpenAPI Schema | https://ayojana-backend.onrender.com/api/schema/ |
 
 ---
 
@@ -39,46 +44,45 @@ Ayojana is a web-based Event Booking & Management System that makes event discov
 
 ### User Features
 
-- User registration and login
-- Secure authentication using JWT
-- Browse available events
-- View event details
-- Book event tickets
-- Booking confirmation with a unique booking ID
-- View booking history
-- Cancel eligible bookings
-- Automatic ticket availability restoration after cancellation
-- Forgot password and password reset functionality
-- Responsive user interface
+- User registration and login.
+- JWT-based authentication.
+- Browse available events.
+- View event details and information.
+- Book event tickets.
+- Booking confirmation with a unique booking ID.
+- View personal booking history.
+- Cancel eligible bookings.
+- Automatic ticket availability restoration after successful cancellation.
+- Forgot password and email-based password reset.
+- Responsive user interface.
 
 ### Admin Features
 
-- Secure admin login
-- Admin dashboard
-- Create new events
-- Edit existing events
-- Activate and deactivate events
-- Manage event categories
-- View and manage user bookings
-- Monitor booking information
-- Dashboard statistics
+- Secure admin authentication.
+- Dedicated admin dashboard.
+- Create new events.
+- Edit existing event details.
+- Activate and deactivate events.
+- Manage event categories.
+- View and manage user bookings.
+- Monitor booking details and statistics.
 
 ---
 
 ## Technology Stack
 
-| Category | Technology |
+| Category | Technologies |
 |---|---|
 | Frontend | React.js, JavaScript |
-| UI | HTML5, CSS3 |
+| UI Development | HTML5, CSS3 |
 | Backend | Python, Django |
-| REST API | Django REST Framework |
+| API Framework | Django REST Framework |
 | Database | PostgreSQL (Neon) |
-| Authentication | JWT |
+| Authentication | JSON Web Token (JWT) |
 | API Testing | Postman |
 | API Documentation | Swagger / OpenAPI |
 | Deployment | Render |
-| Version Control | Git & GitHub |
+| Version Control | Git, GitHub |
 
 ---
 
@@ -118,7 +122,7 @@ Ayojana/
 
 ## Installation & Setup
 
-Follow these steps to run Ayojana locally.
+Follow these steps to run the project locally.
 
 ### Prerequisites
 
@@ -136,26 +140,31 @@ cd Ayojana
 
 ### 2. Backend Setup
 
+Navigate to the backend directory:
+
 ```bash
 cd backend
 ```
 
-Create and activate a virtual environment:
-
-**Windows:**
+Create a virtual environment:
 
 ```powershell
 python -m venv venv
+```
+
+Activate the virtual environment on Windows:
+
+```powershell
 venv\Scripts\activate
 ```
 
-Install dependencies:
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file inside the backend folder and configure your environment variables:
+Create a `.env` file inside the `backend` directory:
 
 ```env
 SECRET_KEY=your_django_secret_key
@@ -173,49 +182,49 @@ EMAIL_HOST_PASSWORD=your_email_app_password
 FRONTEND_URL=http://localhost:5173
 ```
 
-Run migrations:
+Run database migrations:
 
 ```bash
 python manage.py migrate
 ```
 
-Start the backend server:
+Start the Django development server:
 
 ```bash
 python manage.py runserver
 ```
 
-Backend will run at:
+Backend URL:
 
 `http://127.0.0.1:8000/`
 
 ### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal and navigate to the frontend directory from the project root:
 
 ```bash
 cd frontend
 ```
 
-Install dependencies:
+Install frontend dependencies:
 
 ```bash
 npm install
 ```
 
-Create a `.env` file inside the frontend folder:
+Create a `.env` file inside the `frontend` directory:
 
 ```env
 VITE_API_BASE_URL=http://127.0.0.1:8000/api
 ```
 
-Start the frontend:
+Start the React development server:
 
 ```bash
 npm run dev
 ```
 
-Frontend will run at:
+Frontend URL:
 
 `http://localhost:5173/`
 
@@ -223,59 +232,62 @@ Frontend will run at:
 
 ## API Documentation
 
-Ayojana provides REST APIs using Django REST Framework.
+Ayojana uses Django REST Framework to provide RESTful APIs for authentication, event management, and ticket booking.
 
-API documentation is available through Swagger UI and OpenAPI schema.
+Interactive API documentation is available through Swagger UI.
 
 - **Swagger UI:** https://ayojana-backend.onrender.com/api/docs/
 - **OpenAPI Schema:** https://ayojana-backend.onrender.com/api/schema/
 
 ---
 
-## Main Modules
+## Main Application Modules
 
 | Module | Description |
 |---|---|
-| Accounts | User registration, login and authentication |
-| Events | Event creation, listing and management |
+| Accounts | User registration, login, authentication and password reset |
+| Events | Event creation, listing, editing and management |
 | Categories | Event category management |
-| Bookings | Ticket booking and cancellation |
-| Dashboard | User and admin dashboard |
+| Bookings | Ticket booking, booking history and cancellation |
+| Dashboard | User dashboard and admin dashboard |
 
 ---
 
-## Security & Business Rules
+## Security & Business Logic
 
-- JWT-based authentication.
-- Passwords are securely handled using Django authentication.
-- Admin-only access to event management operations.
-- Users can manage their own bookings.
+- JWT-based authentication for protected API operations.
+- Passwords handled securely through Django authentication.
+- Admin-only permissions for event management.
+- Users can access and manage their own bookings.
 - Ticket availability is validated during booking.
 - Booking totals are calculated on the backend.
 - Ticket availability is restored after successful cancellation.
-- User roles are controlled by the backend.
+- User roles are controlled and validated by the backend.
 
 ---
 
 ## Deployment
 
-The application is deployed using Render.
+The application is deployed using the following services:
 
-- Frontend hosted on Render.
-- Django REST API hosted on Render.
-- PostgreSQL database hosted on Neon.
-- Environment variables configured for deployment.
+| Component | Platform |
+|---|---|
+| Frontend | Render |
+| Backend | Render |
+| PostgreSQL Database | Neon |
+
+Environment variables are configured separately for the deployed frontend and backend.
 
 ---
 
 ## Future Enhancements
 
-- Online payment gateway integration.
+- Integration with a real online payment gateway.
 - QR code-based ticket verification.
-- Email notifications for event bookings.
+- Email notifications for booking confirmations.
 - Advanced event search and filtering.
 - Event reviews and ratings.
-- Improved analytics and reporting.
+- Enhanced analytics and reporting.
 
 ---
 
@@ -290,7 +302,7 @@ The application is deployed using Render.
 
 ## Note
 
-Ayojana currently uses a simulated payment flow for demonstration purposes. It does not process real financial transactions.
+Ayojana currently uses a simulated payment flow for demonstration purposes. No real financial transactions are processed.
 
 ---
 
