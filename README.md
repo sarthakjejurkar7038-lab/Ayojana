@@ -2,19 +2,41 @@
 
 **Where Experiences Find Their Moment.**
 
-Ayojana is a full-stack web-based Event Booking & Management System designed to simplify event discovery, ticket booking, and event administration. It provides a convenient platform where users can explore events, book tickets, track their bookings, and manage cancellations, while administrators can manage events, categories, bookings, and platform statistics.
+Ayojana is a full-stack web-based Event Booking & Management System designed to simplify event discovery, ticket booking, and event administration.
+
+Users can explore events, book tickets, manage their bookings, and recover their passwords. Administrators can manage events, categories, bookings, and monitor platform statistics through an admin dashboard.
 
 ## Live Application
 
-- **Frontend:** https://ayojana-frontend.onrender.com/
-- **Backend API:** https://ayojana-backend.onrender.com/
-- **API Documentation (Swagger):** https://ayojana-backend.onrender.com/api/docs/
-- **OpenAPI Schema:** https://ayojana-backend.onrender.com/api/schema/
-- **GitHub Repository:** https://github.com/sarthakjejurkar7038-lab/Ayojana
+| Resource | Link |
+|---|---|
+| Live Frontend | https://ayojana-frontend.onrender.com/ |
+| Backend API | https://ayojana-backend.onrender.com/ |
+| Swagger API Documentation | https://ayojana-backend.onrender.com/api/docs/ |
+| OpenAPI Schema | https://ayojana-backend.onrender.com/api/schema/ |
+| GitHub Repository | https://github.com/sarthakjejurkar7038-lab/Ayojana |
+
+## Screenshots
+
+### 1. Home Page
+![Ayojana Home Page](screenshots/home-page.webp)
+
+### 2. Events Listing
+![Events Listing](screenshots/events-listing.webp)
+
+### 3. User Dashboard
+![User Dashboard](screenshots/user-dashboard.webp)
+
+### 4. Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.webp)
+
+### 5. Event Management
+![Event Management](screenshots/event-management.webp)
 
 ## Features
 
 ### User Features
+
 - User registration and secure login.
 - JWT-based authentication.
 - Browse and explore available events.
@@ -25,11 +47,12 @@ Ayojana is a full-stack web-based Event Booking & Management System designed to 
 - View booking history and booking details.
 - Cancel bookings and restore ticket availability.
 - Forgot password and email-based password reset.
-- Responsive user interface for mobile and desktop.
+- Responsive interface for desktop and mobile devices.
 
 ### Admin Features
+
 - Secure administrator login.
-- Admin dashboard with statistics.
+- Admin dashboard with platform statistics.
 - Create, update, and deactivate events.
 - Manage event categories.
 - View and manage user bookings.
@@ -77,6 +100,13 @@ Ayojana/
 │   │   └── styles/
 │   └── package.json
 │
+├── screenshots/
+│   ├── home-page.webp
+│   ├── events-listing.webp
+│   ├── user-dashboard.webp
+│   ├── admin-dashboard.webp
+│   └── event-management.webp
+│
 ├── .gitignore
 └── README.md
 ```
@@ -98,27 +128,27 @@ Navigate to the backend folder:
 cd backend
 ```
 
-Create and activate a virtual environment:
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-Windows PowerShell:
+Activate it on Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Install the project dependencies:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file inside the backend folder and configure your local PostgreSQL database and email settings.
+Create a `.env` file inside the backend folder.
 
-Example:
+Example configuration:
 
 ```env
 SECRET_KEY=your_django_secret_key
@@ -136,7 +166,7 @@ EMAIL_HOST_PASSWORD=your_gmail_app_password
 FRONTEND_URL=http://localhost:5173
 ```
 
-Create the PostgreSQL database and configure the environment variables according to your Django settings.
+Configure your PostgreSQL database and environment variables according to the Django settings.
 
 Run database migrations:
 
@@ -150,7 +180,7 @@ Create an administrator account:
 python manage.py createsuperuser
 ```
 
-Start the Django development server:
+Start the backend server:
 
 ```bash
 python manage.py runserver
@@ -180,7 +210,7 @@ Create a `.env` file inside the frontend folder:
 VITE_API_BASE_URL=http://127.0.0.1:8000/api
 ```
 
-Start the React development server:
+Start the frontend development server:
 
 ```bash
 npm run dev
@@ -202,26 +232,26 @@ For local development, access these endpoints through:
 
 ## Main Modules
 
-**1. Accounts Module**
+### 1. Accounts Module
 - User registration and login.
 - JWT authentication.
 - User profiles and role management.
 - Forgot password and password reset.
 
-**2. Events Module**
+### 2. Events Module
 - Event categories.
 - Event creation and management.
 - Event listing and details.
 - Event activation and deactivation.
 
-**3. Bookings Module**
+### 3. Bookings Module
 - Ticket booking and confirmation.
 - Unique booking identification.
 - Booking history.
 - Booking cancellation.
 - Ticket availability management.
 
-**4. Dashboard Module**
+### 4. Dashboard Module
 - Admin dashboard statistics.
 - Event management.
 - Booking management.
@@ -241,12 +271,12 @@ For local development, access these endpoints through:
 
 ## Deployment
 
-The application is deployed using Render.
+The application is deployed using Render and Neon PostgreSQL.
 
 - React frontend hosted as a Render Static Site.
 - Django backend hosted as a Render Web Service.
 - PostgreSQL database hosted on Neon.
-- Environment variables are configured separately for deployment.
+- Environment variables configured separately for deployment.
 
 ## Future Enhancements
 
@@ -260,9 +290,8 @@ The application is deployed using Render.
 
 **Sarthak Jejurkar**
 
-GitHub: https://github.com/sarthakjejurkar7038-lab
-
-LinkedIn: https://www.linkedin.com/in/sarthak-jejurkar-6187aa315/
+- GitHub: https://github.com/sarthakjejurkar7038-lab
+- LinkedIn: https://www.linkedin.com/in/sarthak-jejurkar-6187aa315/
 
 ---
 
