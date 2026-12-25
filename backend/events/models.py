@@ -34,6 +34,7 @@ class Event(models.Model):
     event_time = models.TimeField()
 
     venue = models.CharField(max_length=255)
+    location = models.CharField(max_length=255)
 
     ticket_price = models.DecimalField(
         max_digits=10,

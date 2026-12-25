@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -15,31 +15,100 @@ import {
   Info,
 } from "lucide-react";
 
-import { events } from "../data/events";
+import api from "../services/api";
 import "../styles/addeditevent.css";
+
+const CATEGORY_OPTIONS = [
+  "Music",
+  "Technology",
+  "Business",
+  "Workshop",
+  "Sports",
+  "Cultural",
+];
 
 function AddEditEvent() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const existingEvent = id
-    ? events.find((event) => event.id === Number(id))
-    : null;
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(Boolean(id));
+  const [submitting, setSubmitting] = useState(false);
+  const [message, setMessage] = useState("");
 
   const [formData, setFormData] = useState({
-    title: existingEvent?.title || "",
-    category: existingEvent?.category || "",
-    date: existingEvent?.date || "",
-    time: existingEvent?.time || "",
-    venue: existingEvent?.venue || "",
-    location: existingEvent?.location || "",
-    price: existingEvent?.price ?? "",
-    capacity: existingEvent?.capacity ?? "",
-    image: existingEvent?.image || "",
-    description: existingEvent?.description || "",
+    title: "",
+    category: "",
+    date: "",
+    time: "",
+    venue: "",
+    location: "",
+    price: "",
+    capacity: "",
+    image: "",
+    description: "",
   });
 
-  const [message, setMessage] = useState("");
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadData = async () => {
+      try {
+        const categoryResponse = await api.get("/events/categories/");
+        const categoryData = Array.isArray(categoryResponse.data)
+          ? categoryResponse.data
+          : categoryResponse.data.results || [];
+
+        if (!cancelled) {
+          setCategories(categoryData);
+        }
+
+        if (id) {
+          const eventResponse = await api.get(`/events/${id}/`);
+          const event = eventResponse.data;
+
+          if (!cancelled) {
+            const matchingCategory = categoryData.find(
+              (item) => item.id === event.category
+            );
+
+            setFormData({
+              title: event.title || "",
+              category:
+                event.category_name ||
+                matchingCategory?.name ||
+                "",
+              date: event.event_date || "",
+              time: event.event_time?.slice(0, 5) || "",
+              venue: event.venue || "",
+              location: event.location || "",
+              price: event.ticket_price ?? "",
+              capacity: event.total_capacity ?? "",
+              image: event.image || "",
+              description: event.description || "",
+            });
+          }
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setMessage(
+            error.response?.data?.detail ||
+              "Unable to load event information. Please try again."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadData();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -52,7 +121,26 @@ function AddEditEvent() {
     setMessage("");
   };
 
-  const handleSubmit = (e) => {
+  const getCategoryId = async () => {
+    let category = categories.find(
+      (item) =>
+        item.name.toLowerCase() === formData.category.trim().toLowerCase()
+    );
+
+    if (!category) {
+      const response = await api.post("/events/categories/", {
+        name: formData.category.trim(),
+        description: "",
+      });
+
+      category = response.data;
+      setCategories((previous) => [...previous, category]);
+    }
+
+    return category.id;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (
@@ -82,27 +170,82 @@ function AddEditEvent() {
       return;
     }
 
-    if (formData.image && !/^https?:\/\/.+/i.test(formData.image.trim())) {
-      setMessage("Please enter a valid image URL beginning with http:// or https://.");
+    if (
+      formData.image &&
+      !/^https?:\/\/.+/i.test(formData.image.trim())
+    ) {
+      setMessage(
+        "Please enter a valid image URL beginning with http:// or https://."
+      );
       return;
     }
 
-    setMessage(
-      "Event details validated successfully. Backend integration is pending."
-    );
+    setSubmitting(true);
+    setMessage("");
+
+    try {
+      const categoryId = await getCategoryId();
+
+      const payload = {
+        title: formData.title.trim(),
+        description: formData.description.trim(),
+        category: categoryId,
+        event_date: formData.date,
+        event_time: formData.time,
+        venue: formData.venue.trim(),
+        location: formData.location.trim(),
+        ticket_price: Number(formData.price),
+        total_capacity: Number(formData.capacity),
+        image: formData.image.trim() || null,
+      };
+
+      if (id) {
+        await api.put(`/events/${id}/`, payload);
+      } else {
+        await api.post("/events/", payload);
+      }
+
+      setMessage(
+        id
+          ? "Event updated successfully!"
+          : "Event created successfully!"
+      );
+
+      setTimeout(() => {
+        navigate("/admin/events");
+      }, 1200);
+    } catch (error) {
+      const errorData = error.response?.data;
+
+      if (errorData && typeof errorData === "object") {
+        const firstError = Object.entries(errorData)[0];
+
+        if (firstError) {
+          const [field, detail] = firstError;
+          const errorMessage = Array.isArray(detail)
+            ? detail.join(" ")
+            : typeof detail === "string"
+              ? detail
+              : "Please check the entered details.";
+
+          setMessage(`${field}: ${errorMessage}`);
+        } else {
+          setMessage("Unable to save event. Please try again.");
+        }
+      } else {
+        setMessage(
+          error.message || "Unable to connect to the backend."
+        );
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  if (id && !existingEvent) {
+  if (loading) {
     return (
       <main className="add-edit-event-page">
-        <div className="event-not-found">
-          <h2>Event not found</h2>
-          <p>The event you're trying to access does not exist.</p>
-          <Link to="/admin/events" className="back-to-events">
-            <ArrowLeft size={17} />
-            Back to Event Management
-          </Link>
-        </div>
+        <p>Loading event information...</p>
       </main>
     );
   }
@@ -163,18 +306,19 @@ function AddEditEvent() {
                   required
                 >
                   <option value="">Select category</option>
-                  <option value="Music">Music</option>
-                  <option value="Technology">Technology</option>
-                  <option value="Business">Business</option>
-                  <option value="Workshop">Workshop</option>
-                  <option value="Sports">Sports</option>
-                  <option value="Cultural">Cultural</option>
+                  {CATEGORY_OPTIONS.map((category) => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
 
             <div className="form-group full-width">
-              <label htmlFor="event-description">Event Description *</label>
+              <label htmlFor="event-description">
+                Event Description *
+              </label>
               <div className="event-textarea-wrapper">
                 <FileText size={17} />
                 <textarea
@@ -293,7 +437,9 @@ function AddEditEvent() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="event-capacity">Total Ticket Capacity *</label>
+              <label htmlFor="event-capacity">
+                Total Ticket Capacity *
+              </label>
               <div className="event-input-with-icon">
                 <Ticket size={17} />
                 <input
@@ -367,13 +513,22 @@ function AddEditEvent() {
             type="button"
             className="cancel-event-btn"
             onClick={() => navigate("/admin/events")}
+            disabled={submitting}
           >
             Cancel
           </button>
 
-          <button type="submit" className="save-event-btn">
+          <button
+            type="submit"
+            className="save-event-btn"
+            disabled={submitting}
+          >
             <Save size={18} />
-            {id ? "Update Event" : "Save Event"}
+            {submitting
+              ? "Saving..."
+              : id
+                ? "Update Event"
+                : "Save Event"}
           </button>
         </div>
       </form>
