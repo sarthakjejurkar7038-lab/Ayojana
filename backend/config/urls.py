@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from django.urls import path, include
 
@@ -15,6 +14,7 @@ urlpatterns = [
     path('api/accounts/', include('accounts.urls')),
     path('api/events/', include('events.urls')),
     path('api/bookings/', include('bookings.urls')),
+    path('api/contact/', include('contact_messages.urls')),
 
     # API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

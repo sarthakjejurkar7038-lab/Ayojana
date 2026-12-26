@@ -1,12 +1,19 @@
 
 import { useState } from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
+import api from "../services/api";
 
 function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [feedback, setFeedback] = useState({
+    type: "",
     message: "",
   });
 
@@ -17,9 +24,39 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Contact form UI is ready. Backend integration will be added later.");
+    setLoading(true);
+    setFeedback({ type: "", message: "" });
+
+    try {
+      await api.post("/contact/", formData, {
+  skipAuth: true,
+});
+
+      setFeedback({
+        type: "success",
+        message: "Your message has been sent successfully!",
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      setFeedback({
+        type: "error",
+        message:
+          error.response?.data?.detail ||
+          "Unable to send your message. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -106,8 +143,20 @@ function Contact() {
             required
           />
 
-          <button type="submit">
-            Send Message <Send size={17} />
+          {feedback.message && (
+            <p
+              role="status"
+              style={{
+                color: feedback.type === "success" ? "green" : "red",
+              }}
+            >
+              {feedback.message}
+            </p>
+          )}
+
+          <button type="submit" disabled={loading}>
+            {loading ? "Sending..." : "Send Message"}
+            {!loading && <Send size={17} />}
           </button>
         </form>
       </section>
