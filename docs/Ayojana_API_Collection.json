@@ -1,0 +1,2287 @@
+{
+  "info": {
+    "_postman_id": "f094d68b-1ed3-49fc-95cf-cd6e35dcac0d",
+    "name": "Ayojana API",
+    "description": "Event Booking and Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60211683",
+    "_collection_link": "https://go.postman.co/collection/60211683-f094d68b-1ed3-49fc-95cf-cd6e35dcac0d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "api",
+      "item": [
+        {
+          "name": "accounts",
+          "item": [
+            {
+              "name": "forgot-password",
+              "item": [
+                {
+                  "name": "accounts forgot password create",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"s8BgmK0dy9dx0J7@UMjHTbDwkPmwDuwYZQMo.odjh\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/accounts/forgot-password/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "accounts",
+                        "forgot-password",
+                        ""
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"email\": \"s8BgmK0dy9dx0J7@UMjHTbDwkPmwDuwYZQMo.odjh\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/accounts/forgot-password/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "accounts",
+                            "forgot-password",
+                            ""
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"email\": \"s8BgmK0dy9dx0J7@UMjHTbDwkPmwDuwYZQMo.odjh\"\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "login",
+              "item": [
+                {
+                  "name": "accounts login create",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"password\": \"string\",\n  \"username\": \"string\",\n  \"access\": false,\n  \"refresh\": 6280.352065474874\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/accounts/login/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "accounts",
+                        "login",
+                        ""
+                      ]
+                    },
+                    "description": "Takes a set of user credentials and returns an access and refresh JSON web\ntoken pair to prove the authentication of those credentials."
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"password\": \"string\",\n  \"username\": \"string\",\n  \"access\": false,\n  \"refresh\": 6280.352065474874\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/accounts/login/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "accounts",
+                            "login",
+                            ""
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"access\": \"string\",\n  \"refresh\": \"string\",\n  \"password\": \"string\",\n  \"username\": true\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "logout",
+              "item": [
+                {
+                  "name": "accounts logout create",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"refresh\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/accounts/logout/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "accounts",
+                        "logout",
+                        ""
+                      ]
+                    },
+                    "description": "Takes a token and blacklists it. Must be used with the\n`rest_framework_simplejwt.token_blacklist` app installed."
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"refresh\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/accounts/logout/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "accounts",
+                            "logout",
+                            ""
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"refresh\": 3625.5222618626735\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "profile",
+              "item": [
+                {
+                  "name": "accounts profile retrieve",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/accounts/profile/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "accounts",
+                        "profile",
+                        ""
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/accounts/profile/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "accounts",
+                            "profile",
+                            ""
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"email\": \"3byeO@CbffnZkRKZVilzkCCliRgqpbN.qf\",\n  \"id\": 4393,\n  \"role\": \"user\",\n  \"username\": \"string\",\n  \"first_name\": \"string\",\n  \"last_name\": \"string\",\n  \"phone\": \"string\"\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "register",
+              "item": [
+                {
+                  "name": "accounts register create",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"password\": \"stringstring\",\n  \"username\": \"WiF4uX\",\n  \"email\": \"string\",\n  \"first_name\": \"string\",\n  \"last_name\": \"string\",\n  \"phone\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/accounts/register/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "accounts",
+                        "register",
+                        ""
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "201",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"password\": \"stringstring\",\n  \"username\": \"WiF4uX\",\n  \"email\": \"string\",\n  \"first_name\": \"string\",\n  \"last_name\": \"string\",\n  \"phone\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/accounts/register/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "accounts",
+                            "register",
+                            ""
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 4944,\n  \"username\": \"m\",\n  \"email\": \"string\",\n  \"first_name\": \"string\",\n  \"last_name\": \"string\",\n  \"phone\": \"string\"\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "reset-password",
+              "item": [
+                {
+                  "name": "accounts reset password create",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"password\": \"string\",\n  \"token\": \"string\",\n  \"uid\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/accounts/reset-password/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "accounts",
+                        "reset-password",
+                        ""
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"password\": \"string\",\n  \"token\": \"string\",\n  \"uid\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/accounts/reset-password/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "accounts",
+                            "reset-password",
+                            ""
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"token\": \"string\",\n  \"uid\": \"string\",\n  \"password\": 203\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "token",
+              "item": [
+                {
+                  "name": "refresh",
+                  "item": [
+                    {
+                      "name": "accounts token refresh create",
+                      "request": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"refresh\": \"string\",\n  \"access\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/accounts/token/refresh/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "accounts",
+                            "token",
+                            "refresh",
+                            ""
+                          ]
+                        },
+                        "description": "Takes a refresh type JSON web token and returns an access type JSON web\ntoken if the refresh token is valid."
+                      },
+                      "response": [
+                        {
+                          "name": "200",
+                          "originalRequest": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"refresh\": \"string\",\n  \"access\": \"string\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/accounts/token/refresh/",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "accounts",
+                                "token",
+                                "refresh",
+                                ""
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"access\": \"string\",\n  \"refresh\": 5936.257937345959\n}"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bookings",
+          "item": [
+            {
+              "name": "{id}",
+              "item": [
+                {
+                  "name": "cancel",
+                  "item": [
+                    {
+                      "name": "bookings cancel create",
+                      "request": {
+                        "auth": {
+                          "type": "bearer",
+                          "bearer": [
+                            {
+                              "key": "token",
+                              "value": "{{bearerToken}}",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/bookings/:id/cancel/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "bookings",
+                            ":id",
+                            "cancel",
+                            ""
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "4108"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "200",
+                          "originalRequest": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/bookings/:id/cancel/",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "bookings",
+                                ":id",
+                                "cancel",
+                                ""
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "4108"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"string\"\n}"
+                        },
+                        {
+                          "name": "400",
+                          "originalRequest": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/bookings/:id/cancel/",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "bookings",
+                                ":id",
+                                "cancel",
+                                ""
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "4108"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Bad Request",
+                          "code": 400,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"string\"\n}"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "bookings retrieve",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/bookings/:id/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "bookings",
+                        ":id",
+                        ""
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "4108"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/bookings/:id/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "bookings",
+                            ":id",
+                            ""
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "4108"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"booked_at\": \"1987-12-02T18:42:42.179Z\",\n  \"booking_id\": \"string\",\n  \"event\": 269,\n  \"event_date\": \"1966-12-21\",\n  \"event_image\": \"https://Putfm.bvvcxmWb+RD,Yk2ez-XncaaCBtPyFkgkX7F4erFd,pYma7yXfb4qLAMvh.\",\n  \"event_time\": \"04:54:18.681Z\",\n  \"event_title\": \"string\",\n  \"id\": 5789,\n  \"quantity\": 597131964,\n  \"status\": \"string\",\n  \"total_amount\": \"926.1\",\n  \"user\": 2984,\n  \"user_email\": \"vLyXiAznKWD5tD@GSgoUCoUhFEKIMvUwjswyiPoGsvcGZAQU.cnj\",\n  \"user_name\": \"string\",\n  \"venue\": \"string\"\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "admin",
+              "item": [
+                {
+                  "name": "bookings",
+                  "item": [
+                    {
+                      "name": "bookings admin bookings list",
+                      "request": {
+                        "auth": {
+                          "type": "bearer",
+                          "bearer": [
+                            {
+                              "key": "token",
+                              "value": "{{bearerToken}}",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/bookings/admin/bookings/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "bookings",
+                            "admin",
+                            "bookings",
+                            ""
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "200",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/bookings/admin/bookings/",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "bookings",
+                                "admin",
+                                "bookings",
+                                ""
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"booked_at\": \"1979-06-13T13:15:22.739Z\",\n    \"booking_id\": \"string\",\n    \"event\": 7679,\n    \"event_date\": \"1997-09-04\",\n    \"event_image\": \"https://HXqwaOPtemessqbzNRWodPaVTD.whbZcKxO+vbznnjWS\",\n    \"event_time\": \"09:29:16.455Z\",\n    \"event_title\": \"string\",\n    \"id\": 9215,\n    \"quantity\": 1402774141,\n    \"status\": \"string\",\n    \"total_amount\": \"-7\",\n    \"user\": 2500,\n    \"user_email\": \"RdT@LHANao.zhne\",\n    \"user_name\": \"string\",\n    \"venue\": \"string\"\n  },\n  {\n    \"booked_at\": \"1952-01-04T14:30:48.518Z\",\n    \"booking_id\": \"string\",\n    \"event\": 1841,\n    \"event_date\": \"1950-12-24\",\n    \"event_image\": \"https://XokIyunPBnjBgt.esrtqVjThfTZgjKmY5UqLfQxVSy\",\n    \"event_time\": \"05:46:59.891Z\",\n    \"event_title\": \"string\",\n    \"id\": 2139,\n    \"quantity\": 102310617,\n    \"status\": \"string\",\n    \"total_amount\": \"-383.93\",\n    \"user\": 7817,\n    \"user_email\": \"E7N3-wn3@zZUpiRGnVXWvBc.zysg\",\n    \"user_name\": \"string\",\n    \"venue\": \"string\"\n  }\n]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "dashboard",
+                  "item": [
+                    {
+                      "name": "bookings admin dashboard retrieve",
+                      "request": {
+                        "auth": {
+                          "type": "bearer",
+                          "bearer": [
+                            {
+                              "key": "token",
+                              "value": "{{bearerToken}}",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/bookings/admin/dashboard/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "bookings",
+                            "admin",
+                            "dashboard",
+                            ""
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "200",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/bookings/admin/dashboard/",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "bookings",
+                                "admin",
+                                "dashboard",
+                                ""
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"active_events\": 7847,\n  \"cancelled_bookings\": 3282,\n  \"confirmed_bookings\": 8395,\n  \"total_bookings\": 2076,\n  \"total_events\": 5177,\n  \"total_revenue\": \"string\",\n  \"total_users\": 7163\n}"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "bookings list",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    ""
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "200",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/bookings/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "bookings",
+                        ""
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"booked_at\": \"1979-06-13T13:15:22.739Z\",\n    \"booking_id\": \"string\",\n    \"event\": 7679,\n    \"event_date\": \"1997-09-04\",\n    \"event_image\": \"https://HXqwaOPtemessqbzNRWodPaVTD.whbZcKxO+vbznnjWS\",\n    \"event_time\": \"09:29:16.455Z\",\n    \"event_title\": \"string\",\n    \"id\": 9215,\n    \"quantity\": 1402774141,\n    \"status\": \"string\",\n    \"total_amount\": \"-7\",\n    \"user\": 2500,\n    \"user_email\": \"RdT@LHANao.zhne\",\n    \"user_name\": \"string\",\n    \"venue\": \"string\"\n  },\n  {\n    \"booked_at\": \"1952-01-04T14:30:48.518Z\",\n    \"booking_id\": \"string\",\n    \"event\": 1841,\n    \"event_date\": \"1950-12-24\",\n    \"event_image\": \"https://XokIyunPBnjBgt.esrtqVjThfTZgjKmY5UqLfQxVSy\",\n    \"event_time\": \"05:46:59.891Z\",\n    \"event_title\": \"string\",\n    \"id\": 2139,\n    \"quantity\": 102310617,\n    \"status\": \"string\",\n    \"total_amount\": \"-383.93\",\n    \"user\": 7817,\n    \"user_email\": \"E7N3-wn3@zZUpiRGnVXWvBc.zysg\",\n    \"user_name\": \"string\",\n    \"venue\": \"string\"\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "bookings create",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"event\": 8518,\n  \"quantity\": 1765876727,\n  \"booked_at\": 9987,\n  \"booking_id\": 1446,\n  \"event_date\": true,\n  \"event_image\": false,\n  \"event_time\": 2562.6192601787034,\n  \"event_title\": \"string\",\n  \"id\": true,\n  \"status\": 707.7866821708212,\n  \"total_amount\": false,\n  \"user\": true,\n  \"user_email\": 874,\n  \"user_name\": \"string\",\n  \"venue\": 5034.503859535974\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    ""
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "201",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"event\": 8518,\n  \"quantity\": 1765876727,\n  \"booked_at\": 9987,\n  \"booking_id\": 1446,\n  \"event_date\": true,\n  \"event_image\": false,\n  \"event_time\": 2562.6192601787034,\n  \"event_title\": \"string\",\n  \"id\": true,\n  \"status\": 707.7866821708212,\n  \"total_amount\": false,\n  \"user\": true,\n  \"user_email\": 874,\n  \"user_name\": \"string\",\n  \"venue\": 5034.503859535974\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/bookings/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "bookings",
+                        ""
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"booked_at\": \"1987-12-02T18:42:42.179Z\",\n  \"booking_id\": \"string\",\n  \"event\": 269,\n  \"event_date\": \"1966-12-21\",\n  \"event_image\": \"https://Putfm.bvvcxmWb+RD,Yk2ez-XncaaCBtPyFkgkX7F4erFd,pYma7yXfb4qLAMvh.\",\n  \"event_time\": \"04:54:18.681Z\",\n  \"event_title\": \"string\",\n  \"id\": 5789,\n  \"quantity\": 597131964,\n  \"status\": \"string\",\n  \"total_amount\": \"926.1\",\n  \"user\": 2984,\n  \"user_email\": \"vLyXiAznKWD5tD@GSgoUCoUhFEKIMvUwjswyiPoGsvcGZAQU.cnj\",\n  \"user_name\": \"string\",\n  \"venue\": \"string\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "contact",
+          "item": [
+            {
+              "name": "contact create",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"D6ziA@TVhpBBOcoAPJemwweSlGi.bb\",\n  \"message\": \"string\",\n  \"name\": \"string\",\n  \"subject\": \"string\",\n  \"created_at\": \"string\",\n  \"id\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/contact/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "contact",
+                    ""
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "201",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"D6ziA@TVhpBBOcoAPJemwweSlGi.bb\",\n  \"message\": \"string\",\n  \"name\": \"string\",\n  \"subject\": \"string\",\n  \"created_at\": \"string\",\n  \"id\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/contact/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "contact",
+                        ""
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"created_at\": \"1994-12-03T15:05:30.116Z\",\n  \"email\": \"tgkWKej@iGzi.yxzz\",\n  \"id\": 6418,\n  \"message\": \"string\",\n  \"name\": \"string\",\n  \"subject\": \"string\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "events",
+          "item": [
+            {
+              "name": "{id}",
+              "item": [
+                {
+                  "name": "events retrieve",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/events/:id/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "events",
+                        ":id",
+                        ""
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "4108"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/events/:id/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "events",
+                            ":id",
+                            ""
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "4108"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"available_tickets\": 6393,\n  \"category\": 7769,\n  \"category_name\": \"string\",\n  \"created_at\": \"2000-08-30T17:33:15.009Z\",\n  \"created_by\": 4816,\n  \"description\": \"string\",\n  \"event_date\": \"1989-05-21\",\n  \"event_time\": \"05:46:52.996Z\",\n  \"id\": 7324,\n  \"location\": \"string\",\n  \"title\": \"string\",\n  \"total_capacity\": 1155060451,\n  \"updated_at\": \"2006-09-01T15:08:17.980Z\",\n  \"venue\": \"string\",\n  \"ticket_price\": \"-7181006.15\",\n  \"image\": \"http://RbbnDOdHQdfdhEuhFkczmyyDdI.lwAIfFup.vumADhspyiKoM.PU6w2LuxOB9TSj0LSbHbhp-SXANCpqU\",\n  \"is_active\": false\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "events update",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"category\": 3886,\n  \"description\": \"string\",\n  \"event_date\": \"1950-03-27\",\n  \"event_time\": \"14:05:46.737Z\",\n  \"location\": \"string\",\n  \"title\": \"string\",\n  \"total_capacity\": 610101210,\n  \"venue\": \"string\",\n  \"ticket_price\": \"-55991.5\",\n  \"image\": \"https://OWfBDNhwoeXocShh.rsbwITEIgpNzQ5aA8\",\n  \"is_active\": true,\n  \"available_tickets\": 1592.845560108992,\n  \"category_name\": \"string\",\n  \"created_at\": true\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/events/:id/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "events",
+                        ":id",
+                        ""
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "4108"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"category\": 3886,\n  \"description\": \"string\",\n  \"event_date\": \"1950-03-27\",\n  \"event_time\": \"14:05:46.737Z\",\n  \"location\": \"string\",\n  \"title\": \"string\",\n  \"total_capacity\": 610101210,\n  \"venue\": \"string\",\n  \"ticket_price\": \"-55991.5\",\n  \"image\": \"https://OWfBDNhwoeXocShh.rsbwITEIgpNzQ5aA8\",\n  \"is_active\": true,\n  \"available_tickets\": 1592.845560108992,\n  \"category_name\": \"string\",\n  \"created_at\": true\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/events/:id/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "events",
+                            ":id",
+                            ""
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "4108"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"available_tickets\": 6393,\n  \"category\": 7769,\n  \"category_name\": \"string\",\n  \"created_at\": \"2000-08-30T17:33:15.009Z\",\n  \"created_by\": 4816,\n  \"description\": \"string\",\n  \"event_date\": \"1989-05-21\",\n  \"event_time\": \"05:46:52.996Z\",\n  \"id\": 7324,\n  \"location\": \"string\",\n  \"title\": \"string\",\n  \"total_capacity\": 1155060451,\n  \"updated_at\": \"2006-09-01T15:08:17.980Z\",\n  \"venue\": \"string\",\n  \"ticket_price\": \"-7181006.15\",\n  \"image\": \"http://RbbnDOdHQdfdhEuhFkczmyyDdI.lwAIfFup.vumADhspyiKoM.PU6w2LuxOB9TSj0LSbHbhp-SXANCpqU\",\n  \"is_active\": false\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "events partial update",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"event_date\": \"1947-02-04\",\n  \"event_time\": \"12:35:02.607Z\",\n  \"venue\": \"string\",\n  \"location\": \"string\",\n  \"ticket_price\": \"15\",\n  \"total_capacity\": 1238885636,\n  \"image\": \"string\",\n  \"is_active\": false,\n  \"category\": 2708\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/events/:id/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "events",
+                        ":id",
+                        ""
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "4108"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"event_date\": \"1947-02-04\",\n  \"event_time\": \"12:35:02.607Z\",\n  \"venue\": \"string\",\n  \"location\": \"string\",\n  \"ticket_price\": \"15\",\n  \"total_capacity\": 1238885636,\n  \"image\": \"string\",\n  \"is_active\": false,\n  \"category\": 2708\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/events/:id/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "events",
+                            ":id",
+                            ""
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "4108"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"available_tickets\": 6393,\n  \"category\": 7769,\n  \"category_name\": \"string\",\n  \"created_at\": \"2000-08-30T17:33:15.009Z\",\n  \"created_by\": 4816,\n  \"description\": \"string\",\n  \"event_date\": \"1989-05-21\",\n  \"event_time\": \"05:46:52.996Z\",\n  \"id\": 7324,\n  \"location\": \"string\",\n  \"title\": \"string\",\n  \"total_capacity\": 1155060451,\n  \"updated_at\": \"2006-09-01T15:08:17.980Z\",\n  \"venue\": \"string\",\n  \"ticket_price\": \"-7181006.15\",\n  \"image\": \"http://RbbnDOdHQdfdhEuhFkczmyyDdI.lwAIfFup.vumADhspyiKoM.PU6w2LuxOB9TSj0LSbHbhp-SXANCpqU\",\n  \"is_active\": false\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "events destroy",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/events/:id/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "events",
+                        ":id",
+                        ""
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "4108"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "No response body",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/events/:id/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "events",
+                            ":id",
+                            ""
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "4108"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "No Content",
+                      "code": 204,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "categories",
+              "item": [
+                {
+                  "name": "events categories list",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/events/categories/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "events",
+                        "categories",
+                        ""
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/events/categories/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "events",
+                            "categories",
+                            ""
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "[\n  {\n    \"created_at\": \"1947-05-31T19:55:12.888Z\",\n    \"id\": 7148,\n    \"name\": \"string\",\n    \"description\": \"string\"\n  },\n  {\n    \"created_at\": \"1994-10-31T19:54:22.459Z\",\n    \"id\": 802,\n    \"name\": \"string\",\n    \"description\": \"string\"\n  }\n]"
+                    }
+                  ]
+                },
+                {
+                  "name": "events categories create",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"created_at\": 9418.640654627516\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/events/categories/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "events",
+                        "categories",
+                        ""
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "201",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"created_at\": 9418.640654627516\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/events/categories/",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "events",
+                            "categories",
+                            ""
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"created_at\": \"1983-05-01T04:39:32.547Z\",\n  \"id\": 3867,\n  \"name\": \"string\",\n  \"description\": \"string\"\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "events list",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/events/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "events",
+                    ""
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "200",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/events/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "events",
+                        ""
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"available_tickets\": 9671,\n    \"category\": 3861,\n    \"category_name\": \"string\",\n    \"created_at\": \"2000-12-02T05:19:45.725Z\",\n    \"created_by\": 5440,\n    \"description\": \"string\",\n    \"event_date\": \"1950-02-02\",\n    \"event_time\": \"07:58:05.094Z\",\n    \"id\": 5659,\n    \"location\": \"string\",\n    \"title\": \"string\",\n    \"total_capacity\": 541219917,\n    \"updated_at\": \"1995-04-07T11:32:53.512Z\",\n    \"venue\": \"string\",\n    \"ticket_price\": \"36.83\",\n    \"image\": \"http://tLLArUnwissxgpJePXdMHKmg.jlS1iYogCJ4-7sYCEkF+03Ty.ePl8FFRk17b1Ra\",\n    \"is_active\": false\n  },\n  {\n    \"available_tickets\": 8953,\n    \"category\": 6193,\n    \"category_name\": \"string\",\n    \"created_at\": \"1949-01-07T07:52:05.786Z\",\n    \"created_by\": 4961,\n    \"description\": \"string\",\n    \"event_date\": \"2013-03-11\",\n    \"event_time\": \"07:10:23.578Z\",\n    \"id\": 6907,\n    \"location\": \"string\",\n    \"title\": \"string\",\n    \"total_capacity\": 2010893360,\n    \"updated_at\": \"1966-02-01T22:19:27.747Z\",\n    \"venue\": \"string\",\n    \"ticket_price\": \"-4127.\",\n    \"image\": \"http://zcSB.tnegDTRubJGZwylnG2pXfalASmnW676kGOWcUvQ6YFiDl\",\n    \"is_active\": true\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "events create",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category\": 3886,\n  \"description\": \"string\",\n  \"event_date\": \"1950-03-27\",\n  \"event_time\": \"14:05:46.737Z\",\n  \"location\": \"string\",\n  \"title\": \"string\",\n  \"total_capacity\": 610101210,\n  \"venue\": \"string\",\n  \"ticket_price\": \"-55991.5\",\n  \"image\": \"https://OWfBDNhwoeXocShh.rsbwITEIgpNzQ5aA8\",\n  \"is_active\": true,\n  \"available_tickets\": 1592.845560108992,\n  \"category_name\": \"string\",\n  \"created_at\": true\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/events/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "events",
+                    ""
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "201",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"category\": 3886,\n  \"description\": \"string\",\n  \"event_date\": \"1950-03-27\",\n  \"event_time\": \"14:05:46.737Z\",\n  \"location\": \"string\",\n  \"title\": \"string\",\n  \"total_capacity\": 610101210,\n  \"venue\": \"string\",\n  \"ticket_price\": \"-55991.5\",\n  \"image\": \"https://OWfBDNhwoeXocShh.rsbwITEIgpNzQ5aA8\",\n  \"is_active\": true,\n  \"available_tickets\": 1592.845560108992,\n  \"category_name\": \"string\",\n  \"created_at\": true\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/events/",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "events",
+                        ""
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"available_tickets\": 6393,\n  \"category\": 7769,\n  \"category_name\": \"string\",\n  \"created_at\": \"2000-08-30T17:33:15.009Z\",\n  \"created_by\": 4816,\n  \"description\": \"string\",\n  \"event_date\": \"1989-05-21\",\n  \"event_time\": \"05:46:52.996Z\",\n  \"id\": 7324,\n  \"location\": \"string\",\n  \"title\": \"string\",\n  \"total_capacity\": 1155060451,\n  \"updated_at\": \"2006-09-01T15:08:17.980Z\",\n  \"venue\": \"string\",\n  \"ticket_price\": \"-7181006.15\",\n  \"image\": \"http://RbbnDOdHQdfdhEuhFkczmyyDdI.lwAIfFup.vumADhspyiKoM.PU6w2LuxOB9TSj0LSbHbhp-SXANCpqU\",\n  \"is_active\": false\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "schema",
+          "item": [
+            {
+              "name": "schema retrieve",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/vnd.oai.openapi"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/schema/?format=yaml&lang=fi",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "schema",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "yaml"
+                    },
+                    {
+                      "key": "lang",
+                      "value": "fi"
+                    }
+                  ]
+                },
+                "description": "OpenApi3 schema for this API. Format can be selected via content negotiation.\n\n- YAML: application/vnd.oai.openapi\n- JSON: application/vnd.oai.openapi+json"
+              },
+              "response": [
+                {
+                  "name": "200",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/vnd.oai.openapi"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/schema/?format=yaml&lang=fi",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "schema",
+                        ""
+                      ],
+                      "query": [
+                        {
+                          "key": "format",
+                          "value": "yaml"
+                        },
+                        {
+                          "key": "lang",
+                          "value": "fi"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"key_0\": 916,\n  \"key_1\": 4903,\n  \"key_2\": false,\n  \"key_3\": 7565\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "/"
+    }
+  ]
+}
